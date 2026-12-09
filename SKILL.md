@@ -1,14 +1,15 @@
 ---
 name: proje-duzeni
-description: Bir projeye düzenli çalışma iskeleti kurar ve yürütür. Üç iş yapar. (1) kurulum: docs/ bilgi tabanı (başlangıç, mimari, yol haritası, durum notları, ADR karar kayıtları, kullanıcı kararları), GitHub issue/PR şablonları ve CLAUDE.md kuralları. (2) plan → issue: bir plandan etiketleri, milestone'ları, bağımlılıkları birbirine bağlı issue'ları ve sabitlenmiş ana plan issue'sunu açar. (3) karar: yeni bir ADR yazar. Kullanıcı "projeye düzen kur", "vault/ADR kur", "issue'ları oluştur", "plandan issue çıkar", "yol haritası yap", "bunu ADR olarak yaz", "karar kaydı aç" dediğinde ya da /proje-duzeni yazdığında kullan.
+description: Bir projeye düzenli çalışma iskeleti kurar ve yürütür. Üç iş yapar. (1) kurulum: docs/ bilgi tabanı (başlangıç, mimari, yol haritası, durum notları, ADR karar kayıtları, kullanıcı kararları), GitHub issue/PR şablonları ve AGENTS.md ajan kuralları (Claude, Codex, Antigravity, Gemini, Cursor ortak). (2) plan → issue: bir plandan etiketleri, milestone'ları, bağımlılıkları birbirine bağlı issue'ları ve sabitlenmiş ana plan issue'sunu açar. (3) karar: yeni bir ADR yazar. Kullanıcı "projeye düzen kur", "vault/ADR kur", "issue'ları oluştur", "plandan issue çıkar", "yol haritası yap", "bunu ADR olarak yaz", "karar kaydı aç" dediğinde ya da skill'i adıyla (proje-duzeni) çağırdığında kullan.
 ---
 
 # Proje Düzeni
 
-Kitin dosyaları bu skill'in klasöründe durur (bu dosyanın yanında):
+Bu skill ajandan bağımsızdır (Agent Skills biçimi): Claude Code, Codex, Antigravity, Gemini CLI ve benzerleri aynı
+talimatı okur. Kitin dosyaları bu dosyanın yanında durur; yolları bu dosyanın bulunduğu klasöre göre çöz:
 - `sablonlar/docs/` → projenin `docs/` klasörü (bilgi tabanı)
 - `sablonlar/github/` → projenin `.github/` klasörü (issue ve PR şablonları)
-- `sablonlar/CLAUDE-parcasi.md` → projenin `CLAUDE.md`'sine eklenecek kurallar
+- `sablonlar/AGENTS-parcasi.md` → projenin `AGENTS.md`'sine eklenecek kurallar (bütün ajanların ortak kural dosyası)
 - `betikler/issue-olustur.mjs` + `betikler/ornek-plan.json` → plandan issue üretimi
 
 Kullanıcının isteğine göre aşağıdaki modlardan birini (ya da sırayla hepsini) uygula. Hangisi istendiği belli değilse sor.
@@ -17,7 +18,7 @@ Kullanıcının isteğine göre aşağıdaki modlardan birini (ya da sırayla he
 
 ## Mod 1 — Kurulum
 
-1. Projenin kökünü bul (`git rev-parse --show-toplevel`). Kökte `docs/`, `.github/ISSUE_TEMPLATE/` ya da `CLAUDE.md` zaten varsa
+1. Projenin kökünü bul (`git rev-parse --show-toplevel`). Kökte `docs/`, `.github/ISSUE_TEMPLATE/` , `AGENTS.md`, `CLAUDE.md` ya da `GEMINI.md` zaten varsa
    **üzerine yazma**: neyin var olduğunu söyle, yalnız eksik dosyaları ekle, çakışan dosya için kullanıcıya sor.
 2. `sablonlar/docs/` içeriğini `docs/`'a, `sablonlar/github/` içeriğini `.github/`'a kopyala.
 3. Kopyaları **boş bırakma**: depoyu oku (README, paket dosyaları, klasör yapısı) ve şunları doldur:
@@ -27,7 +28,12 @@ Kullanıcının isteğine göre aşağıdaki modlardan birini (ya da sırayla he
    - `kararlar/ADR-001-teknoloji-yigini.md`: depoda görülen yığın, "Bağlam" ve "Seçenekler" için kullanıcıya sor ya da
      "geriye dönük kayıt" diye belirt
    - Tarihleri bugünün tarihiyle doldur. `_sablon.md` ve `ADR-000-sablon.md` şablon olarak kalır.
-4. `CLAUDE.md` yoksa oluştur, varsa sonuna `sablonlar/CLAUDE-parcasi.md` içeriğini ekle (aynı başlık zaten varsa ekleme).
+4. **Kurallar tek yerde, `AGENTS.md`'de durur** (Codex, Antigravity, Cursor ve çoğu ajan bunu doğrudan okur):
+   - `AGENTS.md` yoksa oluştur, varsa sonuna `sablonlar/AGENTS-parcasi.md` içeriğini ekle (aynı başlık zaten varsa ekleme).
+   - Kendi dosyasını okuyan ajanlar için kuralları kopyalama, yönlendir:
+     `CLAUDE.md` (Claude Code) ve `GEMINI.md` (Gemini CLI) yoksa tek satır `@AGENTS.md` ile oluştur;
+     varsa ve içinde `@AGENTS.md` geçmiyorsa en üste bu satırı ekle. Böylece kural değişince tek dosya güncellenir.
+   - Kullanıcı yalnız tek bir ajan kullandığını söylerse diğer yönlendirme dosyalarını oluşturma.
 5. Ne kurduğunu dosya listesiyle özetle. Commit'i kullanıcı isterse at.
 
 ## Mod 2 — Plan → issue
