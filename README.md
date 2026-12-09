@@ -12,10 +12,10 @@ Bir projeye düzenli çalışma iskeleti kuran Claude Code skill'i:
 ## Kurulum
 
 ```powershell
-git clone https://github.com/<kullanici>/proje-duzeni "$env:USERPROFILE\.claude\skills\proje-duzeni"
+git clone https://github.com/yigitardakidiman/proje-duzeni "$env:USERPROFILE\.claude\skills\proje-duzeni"
 ```
 
-macOS / Linux: `git clone https://github.com/<kullanici>/proje-duzeni ~/.claude/skills/proje-duzeni`
+macOS / Linux: `git clone https://github.com/yigitardakidiman/proje-duzeni ~/.claude/skills/proje-duzeni`
 
 Gereken: [GitHub CLI](https://cli.github.com/) (`gh auth login` yapılmış) ve Node.js 18+.
 
