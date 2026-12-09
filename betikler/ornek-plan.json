@@ -1,0 +1,40 @@
+{
+  "master": {
+    "title": "📋 Ana plan: MVP, 2 hafta",
+    "intro": "Tüm işin tek sayfalık haritası. Her kişi kendi tablosunu yukarıdan aşağı izler; \"Bekler\" sütunundaki iş bitmeden mock ile ilerlenir."
+  },
+  "milestones": [
+    { "key": "M1", "title": "M1 · Sözleşmeler", "due": "2026-12-15", "criteria": "API şeması ve veri modeli main'de, ön yüz tip üretebiliyor" },
+    { "key": "M2", "title": "M2 · Uçtan uca", "due": "2026-12-22", "criteria": "Kullanıcı kayıt olup ilk kaydını oluşturabiliyor" }
+  ],
+  "labels": [
+    { "name": "sözleşme", "color": "0e8a16", "description": "Başkalarının beklediği arayüz/şema işi" }
+  ],
+  "issues": [
+    {
+      "key": "db-semasi",
+      "title": "[Backend] Veri modelini ve API şemasını dondur",
+      "area": "backend",
+      "priority": "P0",
+      "milestone": "M1",
+      "assignee": "kullanici-adi",
+      "labels": ["sözleşme"],
+      "why": "Ön yüz ve backend aynı anda ilerleyebilsin diye şema önce sabitlenir. Kaynak: `docs/kararlar/ADR-001-teknoloji-yigini.md`",
+      "tasks": ["Veritabanı modelleri", "İlk migration", "`openapi.json` taslağı (uçlar mock)", "`docs/durum/backend.md` güncelle"],
+      "acceptance": "`openapi.json` main'de ve ön yüz ondan tip üretebiliyor.",
+      "outOfScope": "Gerçek iş mantığı, yetkilendirme."
+    },
+    {
+      "key": "giris-ekrani",
+      "title": "[App] Giriş ekranı ve oturum",
+      "area": "app",
+      "priority": "P0",
+      "milestone": "M2",
+      "assignee": "kullanici-adi",
+      "why": "Diğer bütün ekranlar oturum açmış kullanıcı ister.",
+      "tasks": ["Giriş formu", "Token saklama", "Korumalı yönlendirme"],
+      "acceptance": "Geçerli bilgilerle giriş yapan kullanıcı ana sayfaya düşüyor, yanlış bilgide hata görüyor.",
+      "dependsOn": ["db-semasi"]
+    }
+  ]
+}
