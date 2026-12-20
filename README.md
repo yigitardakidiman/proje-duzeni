@@ -1,22 +1,26 @@
 # proje-duzeni
 
-Bir projeye düzenli çalışma iskeleti kuran ajan skill'i. [Agent Skills](https://agentskills.io) biçiminde yazıldığı için
-**Claude Code, Codex, Antigravity ve Gemini CLI** aynı dosyayı kullanır.
+**English** · [Türkçe](README.tr.md)
 
-- **Bilgi tabanı (`docs/`)**: başlangıç, mimari, yol haritası, parça başına durum notları, rehberler
-- **Karar kayıtları**: ADR şablonu (Bağlam → Seçenekler → Karar → Sonuç) ve numaralı kullanıcı kararları
-- **GitHub şablonları**: görev ve hata issue şablonu, PR şablonu
-- **Plandan issue üretimi**: `plan.json`'dan etiketler, milestone'lar, bağımlılıkları birbirine bağlı issue'lar ve
-  sabitlenmiş ana plan issue'su
-- **Ajan kuralları (`AGENTS.md`)**: "önce not sonra kod", "kod değişirse durum notu", "yapısal karar → ADR",
-  "bir issue = bir dal = bir PR". `CLAUDE.md` ve `GEMINI.md` yalnız `@AGENTS.md` satırıyla buna yönlendirilir,
-  kurallar tek yerde kalır.
+An agent skill that sets up an organized working structure for a project. It is written in the [Agent Skills](https://agentskills.io) format, so
+**Claude Code, Codex, Antigravity and Gemini CLI** all use the same file.
 
-## Kurulum
+- **Knowledge base (`docs/`)**: getting started, architecture, roadmap, per-component status notes, guides
+- **Decision records**: ADR template (Context → Options → Decision → Consequences) and numbered user decisions
+- **GitHub templates**: task and bug issue templates, PR template
+- **Issues from a plan**: labels, milestones, issues linked by their dependencies, and a pinned main plan issue, all
+  generated from `plan.json`
+- **Agent rules (`AGENTS.md`)**: "notes first, then code", "code changes → status note", "structural decision → ADR",
+  "one issue = one branch = one PR". `CLAUDE.md` and `GEMINI.md` only point to it with an `@AGENTS.md` line,
+  so the rules live in one place.
 
-Gereken: Node.js 18+ ve [GitHub CLI](https://cli.github.com/) (`gh auth login` yapılmış).
+> ℹ️ The skill itself, its templates and script flags are in Turkish.
 
-1. Kiti bir kez klonla:
+## Installation
+
+Requirements: Node.js 18+ and [GitHub CLI](https://cli.github.com/) (with `gh auth login` done).
+
+1. Clone the kit once:
 
 ```powershell
 git clone https://github.com/yigitardakidiman/proje-duzeni "$env:USERPROFILE\.claude\skills\proje-duzeni"
@@ -24,46 +28,46 @@ git clone https://github.com/yigitardakidiman/proje-duzeni "$env:USERPROFILE\.cl
 
 macOS / Linux: `git clone https://github.com/yigitardakidiman/proje-duzeni ~/.claude/skills/proje-duzeni`
 
-2. Bilgisayardaki diğer ajanlara tanıt:
+2. Register it with the other agents on the machine:
 
 ```powershell
 node "$env:USERPROFILE\.claude\skills\proje-duzeni\betikler\kur.mjs"
 ```
 
-Betik hangi ajanların kurulu olduğuna bakar ve her birinin skill klasörüne kiti koyar:
+The script checks which agents are installed and puts the kit into each one's skills folder:
 
-| Ajan | Klasör | Yöntem |
+| Agent | Folder | Method |
 |---|---|---|
-| Claude Code | `~/.claude/skills/` | kitin kendisi |
-| Codex | `~/.codex/skills/`, `~/.agents/skills/` | bağlantı (junction/symlink) |
-| Antigravity | `~/.gemini/config/skills/`, `~/.gemini/antigravity-cli/skills/` | kopya (bağlantıyı izlemiyor) |
-| Gemini CLI | `~/.gemini/skills/` | kopya |
+| Claude Code | `~/.claude/skills/` | the kit itself |
+| Codex | `~/.codex/skills/`, `~/.agents/skills/` | link (junction/symlink) |
+| Antigravity | `~/.gemini/config/skills/`, `~/.gemini/antigravity-cli/skills/` | copy (it doesn't follow links) |
+| Gemini CLI | `~/.gemini/skills/` | copy |
 
-Bağlantılar `git pull` ile kendiliğinden güncellenir. **Kopyalar için `git pull`'dan sonra `kur.mjs`'i yeniden çalıştır.**
-Ajanları yeniden başlat; Codex ve Antigravity yeni skill'i yeni oturumda görür.
+Links update on their own with `git pull`. **For copies, run `kur.mjs` again after `git pull`.**
+Restart the agents; Codex and Antigravity pick up the new skill in a new session.
 
-Diğer seçenekler: `--kuru` (yalnız göster), `--kopya` (her yere kopya), `--kaldir` (kurduklarını kaldır).
+Other options: `--kuru` (dry run, only show), `--kopya` (copy everywhere), `--kaldir` (remove what it installed).
 
-### Proje içine kurmak
+### Installing inside a project
 
-Ekip arkadaşları da kullansın diye ya da global skill'i görmeyen bir ajan için (Antigravity IDE bazı sürümlerde
-yalnız proje skill'lerini tarıyor; Cursor gibi `.agents/skills` okuyan araçlar):
+So teammates can use it too, or for an agent that doesn't see global skills (some versions of Antigravity IDE
+only scan project skills; tools like Cursor that read `.agents/skills`):
 
 ```powershell
 node "$env:USERPROFILE\.claude\skills\proje-duzeni\betikler\kur.mjs" --proje .
 ```
 
-Kit projenin `.agents/skills/` ve `.claude/skills/` klasörlerine kopyalanır; commit'lersen ekip de kullanır.
+The kit is copied into the project's `.agents/skills/` and `.claude/skills/` folders; if you commit them, the team can use it as well.
 
-## Kullanım
+## Usage
 
-Herhangi bir projede ajana skill'in adıyla ya da doğal dille söyle (Claude Code'da `/proje-duzeni`):
+In any project, tell the agent the skill's name or ask in plain language (`/proje-duzeni` in Claude Code):
 
-- "projeye düzen kur" → `docs/`, `.github/` şablonları ve `AGENTS.md` kuralları, depo okunarak doldurulur
-- "plandan issue çıkar" → planı `docs/plan/plan.json`'a çevirir, önce kuru çalıştırıp gösterir, onayla açar
-- "bunu ADR olarak yaz" → yeni karar kaydı
+- "projeye düzen kur" (set up the project structure) → `docs/`, `.github/` templates and `AGENTS.md` rules, filled in by reading the repo
+- "plandan issue çıkar" (create issues from the plan) → converts the plan to `docs/plan/plan.json`, does a dry run and shows it first, opens issues once you approve
+- "bunu ADR olarak yaz" (write this up as an ADR) → new decision record
 
-Betiği elle de çalıştırabilirsin:
+You can also run the script by hand:
 
 ```powershell
 node betikler/issue-olustur.mjs docs/plan/plan.json --kuru
@@ -73,11 +77,11 @@ node betikler/issue-olustur.mjs docs/plan/plan.json --kuru
 node betikler/issue-olustur.mjs docs/plan/plan.json --repo sahip/ad
 ```
 
-`--kuru` hiçbir şey açmaz, gövdeleri `plan.onizleme/` altına yazar. Gerçek çalıştırma numaraları
-`plan.sonuc.json`'a kaydeder; tekrar çalıştırmak yeni issue açmaz, yalnız gövdeleri günceller. Plan biçimi:
+`--kuru` doesn't open anything; it writes the issue bodies under `plan.onizleme/`. A real run saves the issue numbers to
+`plan.sonuc.json`; running it again doesn't open new issues, it only updates the bodies. Plan format:
 [`betikler/ornek-plan.json`](betikler/ornek-plan.json).
 
-## Issue kalıbı
+## Issue format
 
-Her issue: sorumlu · kontrol noktası · öncelik, **Neden** (kaynak nota bağlı), **Yapılacaklar**, tek cümlelik
-**Kabul ölçütü**, **Kapsam dışı**, **Önce bitmesi gerekenler**, **Bunu bekleyenler**, **Çalışma** (dal adı, `Closes #no`).
+Each issue has: owner · checkpoint · priority, **Why** (linked to the source note), **To do**, a one-sentence
+**Acceptance criterion**, **Out of scope**, **Blocked by**, **Blocking**, **Work** (branch name, `Closes #no`).
