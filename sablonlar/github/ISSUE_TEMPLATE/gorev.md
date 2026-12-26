@@ -1,6 +1,6 @@
 ---
 name: Görev
-about: Tek dalda, tek PR'la bitecek bir iş
+about: Tek başına doğrulanabilen en küçük iş (tek dal, tek PR)
 title: "[Alan] Fiille biten kısa başlık"
 labels: []
 assignees: []
@@ -30,5 +30,6 @@ assignees: []
 
 ### Çalışma
 - Dal: `<alan>/<no>-<kisa-ad>` (main'den)
+- Her "Yapılacaklar" maddesi ayrı commit; PR squash edilmeden birleştirilir.
 - PR açıklamasına `Closes #<no>` yaz.
 - Bağımlılık bitmediyse mock ile ilerle, bloklanma.

@@ -14,6 +14,10 @@
 
 - Her iş bir GitHub issue'sudur; sabitlenmiş ana plan issue'su sırayı gösterir.
 - **Bir issue = bir dal = bir PR.** Dal adı `<alan>/<issue-no>-<kisa-ad>`, PR açıklamasında `Closes #<no>`.
+- **Issue, tek başına doğrulanabilen en küçük parçadır.** İki ayrı sonuç içeriyorsa başlamadan böl.
+- **Her adım ayrı commit.** Biten her "Yapılacaklar" maddesi, proje çalışır durumdayken kendi commit'ini alır; ilgisiz
+  değişiklikler aynı commit'e girmez. Boş ya da yapay commit atma.
 - `main`'e doğrudan commit yok. Commit mesajı `<alan>: <özet>`.
+- PR'ı **"Rebase and merge"** ya da **"Create a merge commit"** ile birleştir; "Squash and merge" adım commit'lerini teke indirir.
 - Bağımlılığı bitmemiş issue'da bloklanma: issue'nun "Önce bitmesi gerekenler" bölümüne bak, mock ile ilerle.
 - Issue büyürse ilk çalışan parça için PR aç, kalanı için yeni issue.

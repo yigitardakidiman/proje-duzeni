@@ -146,6 +146,7 @@ function issueGovdesi(i) {
   bolumler.push(
     '### Çalışma\n' +
       `- Dal: \`${dal}\` (main'den)\n` +
+      '- Her "Yapılacaklar" maddesi ayrı commit; PR squash edilmeden birleştirilir.\n' +
       `- PR açıklamasına \`Closes #${n ?? '<no>'}\` yaz.\n` +
       '- Bağımlılık bitmediyse mock ile ilerle, bloklanma.' +
       (sonuc.anaPlan ? `\n- Ana plan: #${sonuc.anaPlan}` : ''),
@@ -157,7 +158,7 @@ function anaPlanGovdesi() {
   const p = plan.master ?? {};
   const s = [];
   s.push(p.intro ?? 'Tüm işin tek sayfalık haritası. Her kişi kendi tablosunu yukarıdan aşağı izler; "Bekler" sütunundaki iş bitmeden mock ile ilerlenir.');
-  s.push('**Akış:** issue → dal `<alan>/<no>-<ad>` → sık commit → PR (`Closes #no`).');
+  s.push('**Akış:** issue → dal `<alan>/<no>-<ad>` → her adım bir commit → PR (`Closes #no`).');
 
   if (milestones.length) {
     s.push(
