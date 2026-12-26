@@ -11,7 +11,7 @@ An agent skill that sets up an organized working structure for a project. It is 
 - **Issues from a plan**: labels, milestones, issues linked by their dependencies, and a pinned main plan issue, all
   generated from `plan.json`
 - **Agent rules (`AGENTS.md`)**: "notes first, then code", "code changes → status note", "structural decision → ADR",
-  "one issue = one branch = one PR". `CLAUDE.md` and `GEMINI.md` only point to it with an `@AGENTS.md` line,
+  "one issue = one branch = one PR", "one step = one commit". `CLAUDE.md` and `GEMINI.md` only point to it with an `@AGENTS.md` line,
   so the rules live in one place.
 
 > ℹ️ The skill itself, its templates and script flags are in Turkish.
@@ -82,6 +82,9 @@ node betikler/issue-olustur.mjs docs/plan/plan.json --repo sahip/ad
 [`betikler/ornek-plan.json`](betikler/ornek-plan.json).
 
 ## Issue format
+
+Plans are split into the smallest pieces that can be verified on their own: 1–4 steps per issue, one commit per step.
+PRs are merged without squashing so the step commits stay on `main`.
 
 Each issue has: owner · checkpoint · priority, **Why** (linked to the source note), **To do**, a one-sentence
 **Acceptance criterion**, **Out of scope**, **Blocked by**, **Blocking**, **Work** (branch name, `Closes #no`).

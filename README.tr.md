@@ -11,7 +11,7 @@ Bir projeye düzenli çalışma iskeleti kuran ajan skill'i. [Agent Skills](http
 - **Plandan issue üretimi**: `plan.json`'dan etiketler, milestone'lar, bağımlılıkları birbirine bağlı issue'lar ve
   sabitlenmiş ana plan issue'su
 - **Ajan kuralları (`AGENTS.md`)**: "önce not sonra kod", "kod değişirse durum notu", "yapısal karar → ADR",
-  "bir issue = bir dal = bir PR". `CLAUDE.md` ve `GEMINI.md` yalnız `@AGENTS.md` satırıyla buna yönlendirilir,
+  "bir issue = bir dal = bir PR", "her adım bir commit". `CLAUDE.md` ve `GEMINI.md` yalnız `@AGENTS.md` satırıyla buna yönlendirilir,
   kurallar tek yerde kalır.
 
 ## Kurulum
@@ -80,6 +80,9 @@ node betikler/issue-olustur.mjs docs/plan/plan.json --repo sahip/ad
 [`betikler/ornek-plan.json`](betikler/ornek-plan.json).
 
 ## Issue kalıbı
+
+Plan, tek başına doğrulanabilen en küçük parçalara bölünür: issue başına 1–4 adım, adım başına bir commit. Adım
+commit'leri `main`'de kalsın diye PR'lar squash edilmeden birleştirilir.
 
 Her issue: sorumlu · kontrol noktası · öncelik, **Neden** (kaynak nota bağlı), **Yapılacaklar**, tek cümlelik
 **Kabul ölçütü**, **Kapsam dışı**, **Önce bitmesi gerekenler**, **Bunu bekleyenler**, **Çalışma** (dal adı, `Closes #no`).
