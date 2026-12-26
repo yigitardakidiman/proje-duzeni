@@ -12,29 +12,67 @@
   ],
   "issues": [
     {
-      "key": "db-semasi",
-      "title": "[Backend] Veri modelini ve API şemasını dondur",
+      "key": "veri-modeli",
+      "title": "[Backend] Veri modelini oluştur",
+      "area": "backend",
+      "priority": "P0",
+      "milestone": "M1",
+      "assignee": "kullanici-adi",
+      "why": "API ve ekranlar aynı veri yapısına dayanır. Kaynak: `docs/kararlar/ADR-001-teknoloji-yigini.md`",
+      "tasks": ["Veritabanı modelleri", "İlk migration", "`docs/durum/backend.md` güncelle"],
+      "acceptance": "Boş veritabanında migration hatasız çalışıyor.",
+      "outOfScope": "API uçları, iş mantığı."
+    },
+    {
+      "key": "api-semasi",
+      "title": "[Backend] API şemasını dondur",
       "area": "backend",
       "priority": "P0",
       "milestone": "M1",
       "assignee": "kullanici-adi",
       "labels": ["sözleşme"],
-      "why": "Ön yüz ve backend aynı anda ilerleyebilsin diye şema önce sabitlenir. Kaynak: `docs/kararlar/ADR-001-teknoloji-yigini.md`",
-      "tasks": ["Veritabanı modelleri", "İlk migration", "`openapi.json` taslağı (uçlar mock)", "`docs/durum/backend.md` güncelle"],
-      "acceptance": "`openapi.json` main'de ve ön yüz ondan tip üretebiliyor.",
-      "outOfScope": "Gerçek iş mantığı, yetkilendirme."
+      "why": "Ön yüz ve backend aynı anda ilerleyebilsin diye şema önce sabitlenir.",
+      "tasks": ["`openapi.json` taslağı", "Uçları mock yanıtla aç"],
+      "acceptance": "Ön yüz, main'deki `openapi.json` dosyasından tip üretebiliyor.",
+      "outOfScope": "Gerçek iş mantığı, yetkilendirme.",
+      "dependsOn": ["veri-modeli"]
     },
     {
-      "key": "giris-ekrani",
-      "title": "[App] Giriş ekranı ve oturum",
+      "key": "giris-formu",
+      "title": "[App] Giriş formunu ekle",
       "area": "app",
       "priority": "P0",
       "milestone": "M2",
       "assignee": "kullanici-adi",
       "why": "Diğer bütün ekranlar oturum açmış kullanıcı ister.",
-      "tasks": ["Giriş formu", "Token saklama", "Korumalı yönlendirme"],
-      "acceptance": "Geçerli bilgilerle giriş yapan kullanıcı ana sayfaya düşüyor, yanlış bilgide hata görüyor.",
-      "dependsOn": ["db-semasi"]
+      "tasks": ["Form ve alan doğrulaması", "Giriş ucuna bağla", "Hata mesajı"],
+      "acceptance": "Yanlış bilgi giren kullanıcı formda hata mesajını görüyor.",
+      "outOfScope": "Oturumun saklanması, yönlendirme.",
+      "dependsOn": ["api-semasi"]
+    },
+    {
+      "key": "oturum-saklama",
+      "title": "[App] Oturumu sakla",
+      "area": "app",
+      "priority": "P0",
+      "milestone": "M2",
+      "assignee": "kullanici-adi",
+      "why": "Kullanıcı sayfayı her yenilediğinde yeniden giriş yapmasın.",
+      "tasks": ["Token saklama", "Çıkışta token'ı sil"],
+      "acceptance": "Giriş yapan kullanıcının oturumu sayfa yenilenince açık kalıyor.",
+      "dependsOn": ["giris-formu"]
+    },
+    {
+      "key": "korumali-yonlendirme",
+      "title": "[App] Korumalı sayfaları yönlendir",
+      "area": "app",
+      "priority": "P0",
+      "milestone": "M2",
+      "assignee": "kullanici-adi",
+      "why": "Oturumsuz kullanıcı iç sayfaları görmemeli.",
+      "tasks": ["Oturum denetimi", "Giriş sayfasına yönlendirme"],
+      "acceptance": "Oturumsuz kullanıcı iç sayfa adresini açınca giriş ekranına düşüyor.",
+      "dependsOn": ["oturum-saklama"]
     }
   ]
 }

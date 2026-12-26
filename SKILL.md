@@ -38,7 +38,15 @@ Kullanıcının isteğine göre aşağıdaki modlardan birini (ya da sırayla he
 
 ## Mod 2 — Plan → issue
 
-Hedef: her issue tek dalda, tek PR'la bitecek boyutta; kabul ölçütü tek cümleyle doğrulanabilir; bağımlılıklar açık.
+Hedef: her issue, **tek başına doğrulanabilen en küçük parça**; tek dalda, tek küçük PR'la biter; kabul ölçütü tek
+cümleyle doğrulanabilir; bağımlılıklar açık.
+
+**Bölme kuralı.** Her işi şu ikisine göre böl:
+- **Böl:** kabul ölçütünde "ve" ile bağlanan iki ayrı sonuç varsa, 4'ten fazla adım çıkıyorsa, birbirinden bağımsız
+  ekranlar, uçlar ya da tablolar değişiyorsa ya da bir parçası diğerini beklemeden birleştirilebiliyorsa.
+- **Dur:** parça tek başına birleştirilince `main` bozuluyorsa, kendi kabul ölçütü yazılamıyorsa ya da yalnız başka
+  bir parçayla anlam kazanıyorsa. Yalnız sayı artsın diye bölme; böyle parçalar aynı issue'da ayrı adım (commit) olur.
+- Örnek: "Giriş ekranı ve oturum" → "Giriş formu" · "Oturumu sakla" · "Korumalı yönlendirme".
 
 1. **Planı topla.** Kullanıcının planı (markdown, liste, konuşma) yoksa önce şunları sor ya da `docs/`'tan çıkar:
    hedef, milestone'lar (tarih + "şu çalışıyorsa geçtik" cümlesi), kişiler (GitHub kullanıcı adları), işler.
@@ -47,14 +55,14 @@ Hedef: her issue tek dalda, tek PR'la bitecek boyutta; kabul ölçütü tek cüm
    - `key`: kısa, benzersiz, kebab-case · `title`: `[Alan] Fiille biten başlık`
    - `area`: dal ve etiket öneki (app, backend, ml, docs, infra…) · `priority`: P0 olmazsa olmaz, P1 önemli, P2 iyi olur
    - `milestone`, `assignee`, isteğe bağlı `window` (zaman aralığı) ve `labels`
-   - `why`: neden + ilgili ADR/not yolu · `tasks`: 3–7 somut adım · `acceptance`: tek doğrulanabilir cümle
+   - `why`: neden + ilgili ADR/not yolu · `tasks`: 1–4 somut adım, her biri bir commit · `acceptance`: tek doğrulanabilir cümle
    - `outOfScope`: bilinçli olarak yapılmayanlar · `dependsOn`: önce bitmesi gereken `key`'ler
-   Kurallar: kabul ölçütü tek cümleye sığmıyorsa işi böl. Herkesin beklediği şema/sözleşme işlerini P0 ve en başa koy
+   Kurallar: her işi yukarıdaki bölme kuralından geçir. Herkesin beklediği şema/sözleşme işlerini P0 ve en başa koy
    ki diğerleri mock ile ilerleyebilsin. Bağımlılık zinciri gereksiz uzunsa kısalt.
 3. **Kuru çalıştır ve göster:**
    `node "<bu skill klasörü>/betikler/issue-olustur.mjs" docs/plan/plan.json --kuru`
    Betik planı doğrular (eksik alan, olmayan bağımlılık, döngü) ve gövdeleri `docs/plan/plan.onizleme/` altına yazar.
-   Kullanıcıya issue listesini (başlık, kişi, öncelik, bekler) ve ana plan önizlemesini göster.
+   Kullanıcıya toplam issue sayısını, listeyi (başlık, kişi, öncelik, bekler) ve ana plan önizlemesini göster.
 4. **Kullanıcı onay verirse gerçekten aç** (issue açmak dışarıya dönük bir iştir; onaysız açma):
    `node "<bu skill klasörü>/betikler/issue-olustur.mjs" docs/plan/plan.json [--repo sahip/ad]`
    Betik sırayla etiketleri, milestone'ları ve issue'ları oluşturur, ana plan issue'sunu açıp sabitler, sonra
